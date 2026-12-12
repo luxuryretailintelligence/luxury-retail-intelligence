@@ -21,80 +21,8 @@ st.set_page_config(
     layout="wide"
 )
 
-st.markdown("""
-<style>
-
-.stApp {
-    background-color: #F7F4EE;
-    color: #252525;
-}
-
-[data-testid="stSidebar"] {
-    background-color: #171717;
-}
-
-[data-testid="stSidebar"] * {
-    color: #F5F0E6;
-}
-
-h1, h2, h3 {
-    color: #252525;
-    font-family: Georgia, serif;
-}
-
-[data-testid="stMetric"] {
-    background-color: #FFFFFF;
-    border: 1px solid #E8DFD0;
-    padding: 20px;
-    border-radius: 12px;
-}
-
-[data-testid="stMetricLabel"] {
-    color: #77716A;
-}
-
-[data-testid="stMetricValue"] {
-    color: #A88950;
-}
-
-.stButton button {
-    background-color: #A88950;
-    color: white;
-    border-radius: 8px;
-}
-
-/* Gold accent for navigation */
-[data-testid="stRadio"] input {
-    accent-color: #A88950;
-}
-
-/* Elegant section dividers */
-hr {
-    border-color: #DED5C6;
-}
-
-/* Data tables */
-[data-testid="stDataFrame"] {
-    border: 1px solid #E8DFD0;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-/* File uploader */
-[data-testid="stFileUploader"] {
-    border: 1px solid #A88950;
-    border-radius: 10px;
-    padding: 10px;
-}
-
-/* Subtle success messages */
-[data-testid="stAlert"] {
-    border-radius: 10px;
-}
-
-</style>
-""", unsafe_allow_html=True)
-
+st.title("💎 Luxury Retail Intelligence")
+st.subheader("AI-Powered Analytics for Luxury Fashion Retail")
 
 st.markdown("""
 <div style="
