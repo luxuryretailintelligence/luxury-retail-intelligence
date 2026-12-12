@@ -24,43 +24,6 @@ st.set_page_config(
 st.title("💎 Luxury Retail Intelligence")
 st.subheader("AI-Powered Analytics for Luxury Fashion Retail")
 
-st.markdown("""
-<div style="
-    background: linear-gradient(120deg, #171717, #353027);
-    padding: 35px 40px;
-    border-radius: 15px;
-    margin-bottom: 30px;
-    border: 1px solid #A88950;
-">
-    <div style="
-        color: #C5A66A;
-        font-size: 13px;
-        letter-spacing: 4px;
-        margin-bottom: 12px;
-    ">
-        LUXURY FASHION • RETAIL ANALYTICS
-    </div>
-
-    <h1 style="
-        color: #F7F4EE;
-        font-family: Georgia, serif;
-        font-size: 38px;
-        margin: 0;
-    ">
-        Luxury Retail Intelligence
-    </h1>
-
-    <p style="
-        color: #D6CBB8;
-        font-size: 16px;
-        margin-top: 12px;
-        margin-bottom: 0;
-    ">
-        AI-Powered Analytics for Luxury Fashion Retail
-    </p>
-</div>
-""", unsafe_allow_html=True)
-
 
 st.sidebar.title("Navigation")
 
