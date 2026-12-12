@@ -239,6 +239,80 @@ elif page == "Customer Intelligence":
                 use_container_width=True
             )
 
+            # RFM Customer Segmentation
+
+            st.markdown("---")
+            st.subheader("RFM Customer Segmentation")
+
+            rfm = df.groupby("Customer_ID").agg(
+                Recency=("Order_Date", lambda x: (
+                    pd.to_datetime(df["Order_Date"]).max() -
+                    pd.to_datetime(x).max()
+                ).days),
+                Frequency=("Order_ID", "nunique"),
+                Monetary=("Revenue", "sum")
+            ).reset_index()
+
+            # RFM Scores
+            rfm["R_Score"] = pd.qcut(
+                rfm["Recency"].rank(method="first"),
+                5,
+                labels=[5, 4, 3, 2, 1]
+            ).astype(int)
+
+            rfm["F_Score"] = pd.qcut(
+                rfm["Frequency"].rank(method="first"),
+                5,
+                labels=[1, 2, 3, 4, 5]
+            ).astype(int)
+
+            rfm["M_Score"] = pd.qcut(
+                rfm["Monetary"].rank(method="first"),
+                5,
+                labels=[1, 2, 3, 4, 5]
+            ).astype(int)
+
+            rfm["RFM_Score"] = (
+                rfm["R_Score"] +
+                rfm["F_Score"] +
+                rfm["M_Score"]
+            )
+
+            # Customer Segments
+            def segment_customer(row):
+                if row["RFM_Score"] >= 13:
+                    return "Champions"
+                elif row["RFM_Score"] >= 10:
+                    return "Loyal Customers"
+                elif row["RFM_Score"] >= 7:
+                    return "Potential Loyalists"
+                else:
+                    return "At Risk"
+
+            rfm["Segment"] = rfm.apply(segment_customer, axis=1)
+
+            # Segment Summary
+            segment_summary = rfm["Segment"].value_counts().reset_index()
+            segment_summary.columns = ["Customer Segment", "Number of Customers"]
+
+            st.subheader("Customer Segment Distribution")
+
+            fig = px.pie(
+                segment_summary,
+                names="Customer Segment",
+                values="Number of Customers",
+                title="RFM Customer Segments"
+            )
+
+            st.plotly_chart(fig, use_container_width=True)
+
+            st.subheader("RFM Customer Details")
+
+            st.dataframe(
+                rfm.sort_values("RFM_Score", ascending=False),
+                use_container_width=True
+            )
+
         else:
             st.warning(
                 "Your file needs Customer_ID and Revenue columns."
