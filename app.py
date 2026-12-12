@@ -74,6 +74,7 @@ if page == "Dashboard":
     else:
         st.info("Upload your sales file from the sidebar to get started.")
 
+
 elif page == "Sales Analysis":
 
     st.header("Sales Analysis")
@@ -82,24 +83,89 @@ elif page == "Sales Analysis":
 
         if "Revenue" in df.columns:
 
-            st.metric("Total Revenue", f"{df['Revenue'].sum():,.2f}")
+            total_revenue = df["Revenue"].sum()
 
+            col1, col2 = st.columns(2)
+
+            col1.metric("Total Revenue", f"{total_revenue:,.2f}")
+
+            if "Order_ID" in df.columns:
+                total_orders = df["Order_ID"].nunique()
+                average_order = total_revenue / total_orders
+                col2.metric("Average Order Value", f"{average_order:,.2f}")
+
+            st.markdown("---")
+
+            # Revenue by Category
             if "Category" in df.columns:
+
+                st.subheader("Revenue by Product Category")
 
                 category_sales = (
                     df.groupby("Category")["Revenue"]
                     .sum()
                     .reset_index()
+                    .sort_values("Revenue", ascending=False)
                 )
 
-                fig = px.bar(
+                fig1 = px.bar(
                     category_sales,
                     x="Category",
                     y="Revenue",
-                    title="Revenue by Product Category"
+                    color="Category",
+                    title="Revenue by Category"
                 )
 
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig1, use_container_width=True)
+
+            # Monthly Revenue Trend
+            if "Order_Date" in df.columns:
+
+                st.subheader("Monthly Revenue Trend")
+
+                df["Order_Date"] = pd.to_datetime(
+                    df["Order_Date"], errors="coerce"
+                )
+
+                monthly_sales = (
+                    df.dropna(subset=["Order_Date"])
+                    .assign(Month=lambda x: x["Order_Date"].dt.to_period("M").astype(str))
+                    .groupby("Month")["Revenue"]
+                    .sum()
+                    .reset_index()
+                )
+
+                fig2 = px.line(
+                    monthly_sales,
+                    x="Month",
+                    y="Revenue",
+                    markers=True,
+                    title="Monthly Revenue Trend"
+                )
+
+                st.plotly_chart(fig2, use_container_width=True)
+
+            # Top 10 Products
+            if "Product_Name" in df.columns:
+
+                st.subheader("Top 10 Products by Revenue")
+
+                top_products = (
+                    df.groupby("Product_Name")["Revenue"]
+                    .sum()
+                    .nlargest(10)
+                    .reset_index()
+                )
+
+                fig3 = px.bar(
+                    top_products,
+                    x="Revenue",
+                    y="Product_Name",
+                    orientation="h",
+                    title="Top 10 Products"
+                )
+
+                st.plotly_chart(fig3, use_container_width=True)
 
         else:
             st.warning("The uploaded file needs a Revenue column.")
