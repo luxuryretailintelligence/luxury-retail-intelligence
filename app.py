@@ -19,26 +19,34 @@ st.set_page_config(
     page_icon="💎",
     layout="wide"
 )
-st.markdown("""
-<style>
 
-[data-testid="stDataFrame"] {
-    border: 1px solid #E5D9C5;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 4px 14px rgba(40, 30, 15, 0.05);
-}
+    st.markdown("""
+    <div class="hero">
 
-[data-testid="stDataFrame"] [role="columnheader"] {
-    background-color: #F1EBDD;
-    color: #8A6D3B;
-    font-weight: 600;
-}
+        <div class="brand">
+            ◉ LUXURY RETAIL INTELLIGENCE
+        </div>
 
-[data-testid="stDataFrame"] [role="gridcell"] {
-    color: #252525;
-    border-bottom: 1px solid #EFE8DC;
-}
+        <div class="eyebrow">
+            AI-POWERED LUXURY FASHION ANALYTICS
+        </div>
+
+        <h1>
+            Your Data.<br>
+            Your Customers.<br>
+            Your Intelligence.
+        </h1>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Transform luxury retail data into intelligent
+            business decisions. Understand your customers,
+            discover opportunities and grow your business.
+        </p>
+
+    </div>
+    """, unsafe_allow_html=True)
 
 </style>
 """, unsafe_allow_html=True)
