@@ -395,6 +395,34 @@ elif page == "Customer Retention & Loyalty":
                 f"{repeat_rate:.1f}%"
             )
 
+            st.markdown("---")
+
+            st.subheader("Customer Loyalty Distribution")
+
+            loyalty_data = pd.DataFrame({
+                "Customer Type": [
+                    "Repeat Customers",
+                    "One-Time Customers"
+                ],
+                "Number of Customers": [
+                    repeat_customers,
+                    total_customers - repeat_customers
+                ]
+            })
+
+            fig = px.pie(
+                loyalty_data,
+                names="Customer Type",
+                values="Number of Customers",
+                hole=0.5,
+                title="Repeat vs One-Time Customers"
+            )
+
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
+
         else:
             st.warning(
                 "Your file needs Customer_ID, Order_ID, Order_Date and Revenue columns."
