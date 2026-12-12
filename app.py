@@ -6,22 +6,6 @@ import plotly.express as px
 # Luxury Chart Theme
 
 px.defaults.template = "plotly_white"
-
-px.defaults.font = dict(
-    family="Georgia",
-    size=13,
-    color="#252525"
-)
-
-px.defaults.title_font = dict(
-    family="Georgia",
-    size=19,
-    color="#8A6D3B"
-)
-
-px.defaults.paper_bgcolor = "#F7F4EE"
-px.defaults.plot_bgcolor = "#FFFFFF"
-
 px.defaults.color_discrete_sequence = [
     "#A88950",
     "#252525",
