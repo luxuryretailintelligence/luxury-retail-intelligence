@@ -3,6 +3,18 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
+# Luxury Chart Theme
+
+px.defaults.template = "plotly_white"
+
+px.defaults.color_discrete_sequence = [
+    "#A88950",
+    "#252525",
+    "#C9B99A",
+    "#77716A",
+    "#DED5C6"
+]
+
 st.set_page_config(
     page_title="Luxury Retail Intelligence",
     page_icon="💎",
