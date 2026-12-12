@@ -51,6 +51,35 @@ h1, h2, h3 {
     border-radius: 8px;
 }
 
+/* Gold accent for navigation */
+[data-testid="stRadio"] input {
+    accent-color: #A88950;
+}
+
+/* Elegant section dividers */
+hr {
+    border-color: #DED5C6;
+}
+
+/* Data tables */
+[data-testid="stDataFrame"] {
+    border: 1px solid #E8DFD0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* File uploader */
+[data-testid="stFileUploader"] {
+    border: 1px solid #A88950;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+/* Subtle success messages */
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
