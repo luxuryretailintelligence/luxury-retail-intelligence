@@ -244,21 +244,40 @@ elif page == "Customer Intelligence":
                 use_container_width=True
             )
 
-            # RFM Customer Segmentation
+         
+        else:
+            st.warning(
+                "Your file needs Customer_ID and Revenue columns."
+            )
 
-            st.markdown("---")
-            st.subheader("RFM Customer Segmentation")
+    else:
+        st.info(
+            "Upload your sales file to explore customer intelligence."
+        )
+elif page == "RFM Customer Segmentation":
+
+    st.header("RFM Customer Segmentation")
+
+    if df is not None:
+
+        if all(col in df.columns for col in [
+            "Customer_ID", "Revenue", "Order_ID", "Order_Date"
+        ]):
+
+            df["Order_Date"] = pd.to_datetime(
+                df["Order_Date"], errors="coerce"
+            )
+
+          
 
             rfm = df.groupby("Customer_ID").agg(
                 Recency=("Order_Date", lambda x: (
-                    pd.to_datetime(df["Order_Date"]).max() -
-                    pd.to_datetime(x).max()
+                    df["Order_Date"].max() - x.max()
                 ).days),
                 Frequency=("Order_ID", "nunique"),
                 Monetary=("Revenue", "sum")
             ).reset_index()
 
-            # RFM Scores
             rfm["R_Score"] = pd.qcut(
                 rfm["Recency"].rank(method="first"),
                 5,
@@ -283,7 +302,6 @@ elif page == "Customer Intelligence":
                 rfm["M_Score"]
             )
 
-            # Customer Segments
             def segment_customer(row):
                 if row["RFM_Score"] >= 13:
                     return "Champions"
@@ -294,11 +312,17 @@ elif page == "Customer Intelligence":
                 else:
                     return "At Risk"
 
-            rfm["Segment"] = rfm.apply(segment_customer, axis=1)
+            rfm["Segment"] = rfm.apply(
+                segment_customer, axis=1
+            )
 
-            # Segment Summary
-            segment_summary = rfm["Segment"].value_counts().reset_index()
-            segment_summary.columns = ["Customer Segment", "Number of Customers"]
+            segment_summary = (
+                rfm["Segment"].value_counts().reset_index()
+            )
+
+            segment_summary.columns = [
+                "Customer Segment", "Number of Customers"
+            ]
 
             st.subheader("Customer Segment Distribution")
 
@@ -317,13 +341,12 @@ elif page == "Customer Intelligence":
                 rfm.sort_values("RFM_Score", ascending=False),
                 use_container_width=True
             )
-
         else:
             st.warning(
-                "Your file needs Customer_ID and Revenue columns."
+                "Your file needs Customer_ID, Revenue, Order_ID and Order_Date columns."
             )
 
     else:
         st.info(
-            "Upload your sales file to explore customer intelligence."
+            "Upload your sales file to explore RFM Customer Segmentation."
         )
