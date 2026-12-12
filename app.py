@@ -15,8 +15,13 @@ st.subheader("AI-Powered Analytics for Luxury Fashion Retail")
 st.sidebar.title("Navigation")
 
 page = st.sidebar.radio(
-    "Select a page",
-    ["Dashboard", "Sales Analysis", "Customer Intelligence"]
+    "Navigation",
+    [
+        "Dashboard",
+        "Sales Analysis",
+        "Customer Intelligence",
+        "RFM Customer Segmentation"
+    ]
 )
 
 st.sidebar.markdown("---")
