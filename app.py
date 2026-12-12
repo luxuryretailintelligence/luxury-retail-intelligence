@@ -20,7 +20,8 @@ page = st.sidebar.radio(
         "Dashboard",
         "Sales Analysis",
         "Customer Intelligence",
-        "RFM Customer Segmentation"
+        "RFM Customer Segmentation",
+        "Customer Retention & Loyalty"
     ]
 )
 
