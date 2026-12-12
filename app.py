@@ -185,7 +185,7 @@ elif page == "Sales Analysis":
                     title="Top 10 Products"
                 )
 
-                st.plotly_chart(fig3, use_container_width=True)
+                st.plotly_chart(fig3, use_container_width=True, theme=None)
 
         else:
             st.warning("The uploaded file needs a Revenue column.")
