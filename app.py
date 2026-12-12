@@ -19,33 +19,12 @@ st.set_page_config(
     page_icon="💎",
     layout="wide"
 )
-st.markdown("""
-    <div class="hero">
+# ==============================
+# LUXURY LANDING PAGE
+# ==============================
 
-        <div class="brand">
-            ◉ LUXURY RETAIL INTELLIGENCE
-        </div>
-
-        <div class="eyebrow">
-            AI-POWERED LUXURY FASHION ANALYTICS
-        </div>
-
-        <h1>
-            Your Data.<br>
-            Your Customers.<br>
-            Your Intelligence.
-        </h1>
-
-        <div class="gold-line"></div>
-
-        <p>
-            Transform luxury retail data into intelligent
-            business decisions. Understand your customers,
-            discover opportunities and grow your business.
-        </p>
-
-    </div>
-    """, unsafe_allow_html=True)
+if "entered_dashboard" not in st.session_state:
+    st.session_state.entered_dashboard = False
 
 </style>
 """, unsafe_allow_html=True)
