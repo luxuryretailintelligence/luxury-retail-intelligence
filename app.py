@@ -19,8 +19,7 @@ st.set_page_config(
     page_icon="💎",
     layout="wide"
 )
-
-    st.markdown("""
+st.markdown("""
     <div class="hero">
 
         <div class="brand">
