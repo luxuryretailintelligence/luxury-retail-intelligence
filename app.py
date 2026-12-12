@@ -42,12 +42,127 @@ st.markdown("""
 
 </style>
 """, unsafe_allow_html=True)
+
+# ==============================
+# LUXURY LANDING PAGE
+# ==============================
+
+if "entered_dashboard" not in st.session_state:
+    st.session_state.entered_dashboard = False
+
+if not st.session_state.entered_dashboard:
+
+    st.markdown("""
+    <style>
+
+    .hero {
+        background:
+            radial-gradient(ellipse at 80% 90%, #66502b 0%, transparent 35%),
+            linear-gradient(135deg, #111111, #20201e 60%, #111111);
+        padding: 65px 55px;
+        border: 1px solid #66502b;
+        border-radius: 18px;
+        min-height: 480px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        color: #F7F4EE;
+        margin-top: 20px;
+    }
+
+    .brand {
+        color: #C9B99A;
+        font-family: Georgia, serif;
+        font-size: 17px;
+        letter-spacing: 3px;
+        margin-bottom: 75px;
+    }
+
+    .eyebrow {
+        color: #C9B99A;
+        font-size: 11px;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+    }
+
+    .hero h1 {
+        color: #F7F4EE;
+        font-family: Georgia, serif;
+        font-size:  fifty;
+        font-size: 52px;
+        line-height: 1.15;
+        max-width: 750px;
+        margin-bottom: 20px;
+        font-weight: 400;
+    }
+
+    .hero p {
+        color: #C9C1B3;
+        font-size: 16px;
+        max-width: 580px;
+        line-height: 1.8;
+    }
+
+    .gold-line {
+        width: 75px;
+        height: 2px;
+        background: #A88950;
+        margin: 25px 0;
+    }
+
+    </style>
+
+    <div class="hero">
+
+        <div class="brand">
+            ◉ LUXURY RETAIL INTELLIGENCE
+        </div>
+
+        <div class="eyebrow">
+            AI-POWERED LUXURY FASHION ANALYTICS
+        </div>
+
+        <h1>
+            Your Data.<br>
+            Your Customers.<br>
+            Your Intelligence.
+        </h1>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Transform luxury retail data into intelligent
+            business decisions. Understand your customers,
+            discover opportunities and grow your business.
+        </p>
+
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.write("")
+
+    col1, col2, col3 = st.columns([1, 1.4, 1])
+
+    with col2:
+        if st.button(
+            "ENTER DASHBOARD  →",
+            use_container_width=True
+        ):
+            st.session_state.entered_dashboard = True
+            st.rerun()
+
+    st.stop()
+
+# END LANDING PAGE
+
 st.title("💎 Luxury Retail Intelligence")
 st.subheader("AI-Powered Analytics for Luxury Fashion Retail")
 
 
 st.sidebar.title("💎 LUXURY RETAIL")
-
+if st.sidebar.button("← HOME", use_container_width=True):
+    st.session_state.entered_dashboard = False
+    st.rerun()
 page = st.sidebar.radio(
     "EXPLORE",
     [
