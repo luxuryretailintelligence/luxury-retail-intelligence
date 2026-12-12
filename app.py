@@ -208,7 +208,8 @@ elif page == "Sales Analysis":
                     title="Revenue by Category"
                 )
 
-                st.plotly_chart(fig1, use_container_width=True)
+                st.plotly_chart(fig1, use_container_width=True, theme=None)
+                
 
             # Monthly Revenue Trend
             if "Order_Date" in df.columns:
@@ -235,7 +236,7 @@ elif page == "Sales Analysis":
                     title="Monthly Revenue Trend"
                 )
 
-                st.plotly_chart(fig2, use_container_width=True)
+                st.plotly_chart(fig2, use_container_width=True, theme=None)
 
             # Top 10 Products
             if "Product_Name" in df.columns:
@@ -317,7 +318,7 @@ elif page == "Customer Intelligence":
                 }
             )
 
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, use_container_width=True, theme=None)
 
             # Customer Revenue Table
             st.subheader("Customer Revenue Ranking")
@@ -419,7 +420,7 @@ elif page == "RFM Customer Segmentation":
                 title="RFM Customer Segments"
             )
 
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, use_container_width=True, theme=None)
 
             st.subheader("RFM Customer Details")
 
@@ -506,7 +507,7 @@ elif page == "Customer Retention & Loyalty":
 
             st.plotly_chart(
                 fig,
-                use_container_width=True
+                use_container_width=True, theme=None
             )
 
         else:
