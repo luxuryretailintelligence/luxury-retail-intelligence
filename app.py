@@ -63,10 +63,32 @@ if not st.session_state.entered_dashboard:
     st.markdown("""
     <style>
 
+    .stApp {
+        background-color: #111111;
+    }
+
+    [data-testid="stHeader"] {
+        background: transparent;
+    }
+
+    [data-testid="stSidebar"] {
+        display: none;
+    }
+
     .hero {
         background:
-            radial-gradient(ellipse at 80% 90%, #66502b 0%, transparent 35%),
-            linear-gradient(135deg, #111111, #20201e 60%, #111111);
+            radial-gradient(
+                ellipse at 80% 90%,
+                #66502b 0%,
+                transparent 40%
+            ),
+            linear-gradient(
+                135deg,
+                #111111,
+                #24221e 60%,
+                #111111
+            );
+
         padding: 65px 55px;
         border: 1px solid #66502b;
         border-radius: 18px;
@@ -74,8 +96,7 @@ if not st.session_state.entered_dashboard:
         display: flex;
         flex-direction: column;
         justify-content: center;
-        color: #F7F4EE;
-        margin-top: 20px;
+        margin-top: 35px;
     }
 
     .brand {
@@ -83,7 +104,7 @@ if not st.session_state.entered_dashboard:
         font-family: Georgia, serif;
         font-size: 17px;
         letter-spacing: 3px;
-        margin-bottom: 75px;
+        margin-bottom: 65px;
     }
 
     .eyebrow {
@@ -96,11 +117,9 @@ if not st.session_state.entered_dashboard:
     .hero h1 {
         color: #F7F4EE;
         font-family: Georgia, serif;
-        font-size:  fifty;
         font-size: 52px;
-        line-height: 1.15;
+        line-height: 1.2;
         max-width: 750px;
-        margin-bottom: 20px;
         font-weight: 400;
     }
 
@@ -115,7 +134,7 @@ if not st.session_state.entered_dashboard:
         width: 75px;
         height: 2px;
         background: #A88950;
-        margin: 25px 0;
+        margin: 20px 0;
     }
 
     </style>
@@ -145,6 +164,7 @@ if not st.session_state.entered_dashboard:
         </p>
 
     </div>
+
     """, unsafe_allow_html=True)
 
     st.write("")
@@ -152,14 +172,19 @@ if not st.session_state.entered_dashboard:
     col1, col2, col3 = st.columns([1, 1.4, 1])
 
     with col2:
+
         if st.button(
             "ENTER DASHBOARD  →",
             use_container_width=True
         ):
+
             st.session_state.entered_dashboard = True
             st.rerun()
 
     st.stop()
+
+# END LANDING PAGE
+
 
 # END LANDING PAGE
 
