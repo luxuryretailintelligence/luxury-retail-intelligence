@@ -173,31 +173,78 @@ elif page == "Sales Analysis":
     else:
         st.info("Upload your sales file to see sales analysis.")
 
+
 elif page == "Customer Intelligence":
 
     st.header("Customer Intelligence")
 
     if df is not None:
 
-        st.write("Your uploaded data is ready.")
+        if "Customer_ID" in df.columns and "Revenue" in df.columns:
 
-        if "Customer_ID" in df.columns:
-
+            # Customer KPIs
             total_customers = df["Customer_ID"].nunique()
 
-            st.metric("Total Customers", f"{total_customers:,}")
+            customer_revenue = (
+                df.groupby("Customer_ID")["Revenue"]
+                .sum()
+                .reset_index()
+            )
+
+            average_customer_revenue = customer_revenue["Revenue"].mean()
+
+            col1, col2 = st.columns(2)
+
+            col1.metric("Total Customers", f"{total_customers:,}")
+
+            col2.metric(
+                "Average Customer Revenue",
+                f"{average_customer_revenue:,.2f}"
+            )
+
+            st.markdown("---")
+
+            # Top 10 Customers
+            st.subheader("Top 10 Customers by Revenue")
+
+            top_customers = (
+                customer_revenue
+                .nlargest(10, "Revenue")
+                .sort_values("Revenue", ascending=True)
+            )
+
+            fig = px.bar(
+                top_customers,
+                x="Revenue",
+                y="Customer_ID",
+                orientation="h",
+                title="Top 10 Customers",
+                labels={
+                    "Revenue": "Total Revenue",
+                    "Customer_ID": "Customer"
+                }
+            )
+
+            st.plotly_chart(fig, use_container_width=True)
+
+            # Customer Revenue Table
+            st.subheader("Customer Revenue Ranking")
+
+            customer_revenue = customer_revenue.sort_values(
+                "Revenue", ascending=False
+            )
 
             st.dataframe(
-                df[["Customer_ID"]].drop_duplicates(),
+                customer_revenue,
                 use_container_width=True
             )
 
         else:
             st.warning(
-                "Your file needs a Customer_ID column "
-                "for customer analysis."
+                "Your file needs Customer_ID and Revenue columns."
             )
 
     else:
-        st.info("Upload your sales file to explore customer intelligence.")
-
+        st.info(
+            "Upload your sales file to explore customer intelligence."
+        )
