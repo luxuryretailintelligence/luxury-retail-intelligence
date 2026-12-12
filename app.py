@@ -255,6 +255,7 @@ elif page == "Customer Intelligence":
         st.info(
             "Upload your sales file to explore customer intelligence."
         )
+
 elif page == "RFM Customer Segmentation":
 
     st.header("RFM Customer Segmentation")
@@ -268,8 +269,6 @@ elif page == "RFM Customer Segmentation":
             df["Order_Date"] = pd.to_datetime(
                 df["Order_Date"], errors="coerce"
             )
-
-          
 
             rfm = df.groupby("Customer_ID").agg(
                 Recency=("Order_Date", lambda x: (
@@ -342,6 +341,7 @@ elif page == "RFM Customer Segmentation":
                 rfm.sort_values("RFM_Score", ascending=False),
                 use_container_width=True
             )
+
         else:
             st.warning(
                 "Your file needs Customer_ID, Revenue, Order_ID and Order_Date columns."
@@ -350,4 +350,57 @@ elif page == "RFM Customer Segmentation":
     else:
         st.info(
             "Upload your sales file to explore RFM Customer Segmentation."
+        )
+
+
+elif page == "Customer Retention & Loyalty":
+
+    st.header("Customer Retention & Loyalty")
+
+    if df is not None:
+
+        if all(col in df.columns for col in [
+            "Customer_ID", "Order_ID", "Order_Date", "Revenue"
+        ]):
+
+            st.subheader("Customer Purchase Behavior")
+
+            customer_orders = df.groupby("Customer_ID").agg(
+                Total_Orders=("Order_ID", "nunique"),
+                Total_Revenue=("Revenue", "sum")
+            ).reset_index()
+
+            total_customers = len(customer_orders)
+
+            repeat_customers = (
+                customer_orders["Total_Orders"] > 1
+            ).sum()
+
+            repeat_rate = (
+                repeat_customers / total_customers * 100
+                if total_customers > 0 else 0
+            )
+
+            col1, col2, col3 = st.columns(3)
+
+            col1.metric("Total Customers", total_customers)
+
+            col2.metric(
+                "Repeat Customers",
+                repeat_customers
+            )
+
+            col3.metric(
+                "Repeat Purchase Rate",
+                f"{repeat_rate:.1f}%"
+            )
+
+        else:
+            st.warning(
+                "Your file needs Customer_ID, Order_ID, Order_Date and Revenue columns."
+            )
+
+    else:
+        st.info(
+            "Upload your sales file to explore Customer Retention & Loyalty."
         )
