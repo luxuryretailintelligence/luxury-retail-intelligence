@@ -9,6 +9,51 @@ st.set_page_config(
     layout="wide"
 )
 
+st.markdown("""
+<style>
+
+.stApp {
+    background-color: #F7F4EE;
+    color: #252525;
+}
+
+[data-testid="stSidebar"] {
+    background-color: #171717;
+}
+
+[data-testid="stSidebar"] * {
+    color: #F5F0E6;
+}
+
+h1, h2, h3 {
+    color: #252525;
+    font-family: Georgia, serif;
+}
+
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E8DFD0;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #77716A;
+}
+
+[data-testid="stMetricValue"] {
+    color: #A88950;
+}
+
+.stButton button {
+    background-color: #A88950;
+    color: white;
+    border-radius: 8px;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 st.title("💎 Luxury Retail Intelligence")
 st.subheader("AI-Powered Analytics for Luxury Fashion Retail")
 
