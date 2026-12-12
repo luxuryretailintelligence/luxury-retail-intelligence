@@ -25,10 +25,10 @@ st.title("💎 Luxury Retail Intelligence")
 st.subheader("AI-Powered Analytics for Luxury Fashion Retail")
 
 
-st.sidebar.title("Navigation")
+st.sidebar.title("💎 LUXURY RETAIL")
 
 page = st.sidebar.radio(
-    "Navigation",
+    "EXPLORE",
     [
         "Dashboard",
         "Sales Analysis",
