@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -6,6 +5,7 @@ import plotly.express as px
 # Luxury Chart Theme
 
 px.defaults.template = "plotly_white"
+
 px.defaults.color_discrete_sequence = [
     "#A88950",
     "#252525",
@@ -19,161 +19,35 @@ st.set_page_config(
     page_icon="💎",
     layout="wide"
 )
-# ==============================
-# LUXURY LANDING PAGE
-# ==============================
+st.markdown("""
+<style>
 
-if "entered_dashboard" not in st.session_state:
-    st.session_state.entered_dashboard = False
+[data-testid="stDataFrame"] {
+    border: 1px solid #E5D9C5;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(40, 30, 15, 0.05);
+}
+
+[data-testid="stDataFrame"] [role="columnheader"] {
+    background-color: #F1EBDD;
+    color: #8A6D3B;
+    font-weight: 600;
+}
+
+[data-testid="stDataFrame"] [role="gridcell"] {
+    color: #252525;
+    border-bottom: 1px solid #EFE8DC;
+}
 
 </style>
 """, unsafe_allow_html=True)
-
-# ==============================
-# LUXURY LANDING PAGE
-# ==============================
-
-if "entered_dashboard" not in st.session_state:
-    st.session_state.entered_dashboard = False
-
-if not st.session_state.entered_dashboard:
-
-    st.markdown("""
-    <style>
-
-    .stApp {
-        background-color: #111111;
-    }
-
-    [data-testid="stHeader"] {
-        background: transparent;
-    }
-
-    [data-testid="stSidebar"] {
-        display: none;
-    }
-
-    .hero {
-        background:
-            radial-gradient(
-                ellipse at 80% 90%,
-                #66502b 0%,
-                transparent 40%
-            ),
-            linear-gradient(
-                135deg,
-                #111111,
-                #24221e 60%,
-                #111111
-            );
-
-        padding: 65px 55px;
-        border: 1px solid #66502b;
-        border-radius: 18px;
-        min-height: 480px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        margin-top: 35px;
-    }
-
-    .brand {
-        color: #C9B99A;
-        font-family: Georgia, serif;
-        font-size: 17px;
-        letter-spacing: 3px;
-        margin-bottom: 65px;
-    }
-
-    .eyebrow {
-        color: #C9B99A;
-        font-size: 11px;
-        letter-spacing: 3px;
-        margin-bottom: 20px;
-    }
-
-    .hero h1 {
-        color: #F7F4EE;
-        font-family: Georgia, serif;
-        font-size: 52px;
-        line-height: 1.2;
-        max-width: 750px;
-        font-weight: 400;
-    }
-
-    .hero p {
-        color: #C9C1B3;
-        font-size: 16px;
-        max-width: 580px;
-        line-height: 1.8;
-    }
-
-    .gold-line {
-        width: 75px;
-        height: 2px;
-        background: #A88950;
-        margin: 20px 0;
-    }
-
-    </style>
-
-    <div class="hero">
-
-        <div class="brand">
-            ◉ LUXURY RETAIL INTELLIGENCE
-        </div>
-
-        <div class="eyebrow">
-            AI-POWERED LUXURY FASHION ANALYTICS
-        </div>
-
-        <h1>
-            Your Data.<br>
-            Your Customers.<br>
-            Your Intelligence.
-        </h1>
-
-        <div class="gold-line"></div>
-
-        <p>
-            Transform luxury retail data into intelligent
-            business decisions. Understand your customers,
-            discover opportunities and grow your business.
-        </p>
-
-    </div>
-
-    """, unsafe_allow_html=True)
-
-    st.write("")
-
-    col1, col2, col3 = st.columns([1, 1.4, 1])
-
-    with col2:
-
-        if st.button(
-            "ENTER DASHBOARD  →",
-            use_container_width=True
-        ):
-
-            st.session_state.entered_dashboard = True
-            st.rerun()
-
-    st.stop()
-
-# END LANDING PAGE
-
-
-# END LANDING PAGE
-
 st.title("💎 Luxury Retail Intelligence")
 st.subheader("AI-Powered Analytics for Luxury Fashion Retail")
 
 
 st.sidebar.title("💎 LUXURY RETAIL")
-if st.sidebar.button("← HOME", use_container_width=True):
-    st.session_state.entered_dashboard = False
-    st.rerun()
+
 page = st.sidebar.radio(
     "EXPLORE",
     [
